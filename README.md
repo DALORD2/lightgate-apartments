@@ -81,11 +81,11 @@ requiring a custom domain.
 3. Set `DATABASE_URL` to the Neon connection string. Set `FRONTEND_URL` and `BACKEND_URL` to the
    same origin shown in the Render service dashboard (for example,
    `https://lightgate-apartments.onrender.com`). Keep `NODE_ENV=production`.
-4. For the initial setup, configure the same production variables in your ignored local `.env`,
-   including the Neon `DATABASE_URL`, then run:
+4. The Render service applies pending database migrations before each startup. To create the first
+   admin, configure the same production variables in your ignored local `.env`, including the Neon
+   `DATABASE_URL`, then run:
 
    ```powershell
-   npm run migrate --workspace=server
    npm run admin:create --workspace=server
    ```
 
